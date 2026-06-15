@@ -23,7 +23,6 @@ export async function login({email, password}){
         const response = await api.post("/api/auth/login",{
             email, password
         })
-        console.log("Successfully logged in ", response.data)
         return response.data
     }catch(err){
         console.log(err)

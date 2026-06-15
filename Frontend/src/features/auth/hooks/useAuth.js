@@ -22,6 +22,7 @@ export const useAuth = () => {
     try{
       const data = await login_with_google({ username, email, password });
       setUser(data.user);
+      return data;
     }
     catch(err){
     }

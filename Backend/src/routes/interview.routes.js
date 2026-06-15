@@ -1,6 +1,6 @@
 import express from 'express'
 import { authUser } from '../middlewares/auth.middleware.js'
-import { generateInterviewReportController, generateResumePdfController, getAllInterview, getInterviewReportByIdController } from '../controllers/interview.controller.js';
+import { getInterviewResponseController, getAllInterviewResponses, saveInterviewResponse, generateInterviewQuestions, generateInterviewReportController, getAllInterview, getInterviewReportByIdController } from '../controllers/interview.controller.js';
 import upload from '../middlewares/file.middleware.js';
 
  
@@ -23,6 +23,13 @@ interviewRouter.post("/", authUser, upload.single("resume"), generateInterviewRe
 interviewRouter.get("/report/:interviewId", authUser, getInterviewReportByIdController)
 
 /**
+ * @route GET /api/interview/interview-resposne/:interviewResponseId
+ * @description get interview response by InterviewResponseId, of specific interview
+ * @access private
+ */
+interviewRouter.get("/interview-response/:interviewResponseId", authUser, getInterviewResponseController);
+
+/**
  * @route GET /api/interview/
  * @description get all interview reports of logged in user.
  * @access private
@@ -30,10 +37,23 @@ interviewRouter.get("/report/:interviewId", authUser, getInterviewReportByIdCont
 interviewRouter.get("/",authUser, getAllInterview)
 
 /**
- * @route GET /api/interview/resume/pdf
- * @description generate resume pdf on the basis of user self description, resume content and job description
+ * @route GET /api/interview/interviewResponses
+ * @description get all interview responses of logged in user
  * @access private
  */
-interviewRouter.get("/resume/pdf/:interviewReportId", authUser, generateResumePdfController)
+interviewRouter.get("/interview-responses", authUser, getAllInterviewResponses);
 
+/**
+ * @route POST /api/interview/generate-questions
+ * @description generate interview question based on user selected topic
+ * @access private
+ */
+interviewRouter.post("/generate-questions", authUser, generateInterviewQuestions)
 export default interviewRouter
+
+/**
+ * @route POST /api/interview/interview-response
+ * @description save response from user to database
+ * @access private
+ */
+interviewRouter.post("/interview-response", authUser, saveInterviewResponse);

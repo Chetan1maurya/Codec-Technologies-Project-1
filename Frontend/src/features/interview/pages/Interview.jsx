@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import "../styles/interview.scss";
 import { useInterview } from "../hooks/useInterview.js";
 import { useNavigate, useParams } from "react-router";
 
@@ -67,42 +66,53 @@ const NAV_ITEMS = [
 // ── Sub-components ────────────────────────────────────────────────────────────
 const QuestionCard = ({ item, index }) => {
   const [open, setOpen] = useState(false);
+
   return (
-    <div className="q-card">
-      <div className="q-card__header" onClick={() => setOpen((o) => !o)}>
-        <span className="q-card__index">Q{index + 1}</span>
-        <p className="q-card__question">{item.question}</p>
-        <span
-          className={`q-card__chevron ${open ? "q-card__chevron--open" : ""}`}
+    <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-start gap-4 p-5 text-left"
+      >
+        <div className="rounded-lg bg-cyan-500 px-3 py-2 font-bold text-black">
+          Q{index + 1}
+        </div>
+
+        <div className="flex-1">
+          <h3 className="font-medium">
+            {item.question}
+          </h3>
+        </div>
+
+        <div
+          className={`transition ${
+            open ? "rotate-180" : ""
+          }`}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </span>
-      </div>
+          ▼
+        </div>
+      </button>
+
       {open && (
-        <div className="q-card__body">
-          <div className="q-card__section">
-            <span className="q-card__tag q-card__tag--intention">
+        <div className="border-t border-slate-800 p-5">
+
+          <div className="mb-5">
+            <span className="rounded-full bg-purple-500/10 px-3 py-1 text-xs text-purple-400">
               Intention
             </span>
-            <p>{item.intention}</p>
+
+            <p className="mt-3 text-slate-300">
+              {item.intention}
+            </p>
           </div>
-          <div className="q-card__section">
-            <span className="q-card__tag q-card__tag--answer">
+
+          <div>
+            <span className="rounded-full bg-green-500/10 px-3 py-1 text-xs text-green-400">
               Model Answer
             </span>
-            <p>{item.answer}</p>
+
+            <p className="mt-3 whitespace-pre-wrap text-slate-300">
+              {item.answer}
+            </p>
           </div>
         </div>
       )}
@@ -155,115 +165,219 @@ const Interview = () => {
         : "score--low";
 
   return (
-      <div className="interview-page">
-        <div className="interview-layout">
-          {/* ── Left Nav ── */}
-          <nav className="interview-nav">
-            <div className="nav-content">
-              <p className="interview-nav__label">Sections</p>
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  className={`interview-nav__item ${activeNav === item.id ? "interview-nav__item--active" : ""}`}
-                  onClick={() => setActiveNav(item.id)}
-                >
-                  <span className="interview-nav__icon">{item.icon}</span>
-                  {item.label}
-                </button>
+  <div className="min-h-screen bg-slate-950 text-white">
+    <div className="mx-auto flex min-h-screen max-w-7xl flex-col lg:flex-row">
+
+      {/* Sidebar */}
+      <aside className="w-full border-b border-slate-800 p-6 lg:w-64 lg:border-b-0 lg:border-r">
+        <h1 className="mb-8 text-2xl font-bold">
+          Prep<span className="text-cyan-400">AI</span>
+        </h1>
+
+        <div className="space-y-2">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setActiveNav(item.id)}
+              className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition
+                ${
+                  activeNav === item.id
+                    ? "bg-cyan-500 text-black"
+                    : "bg-slate-900 text-slate-300 hover:bg-slate-800"
+                }`}
+            >
+              {item.icon}
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          onClick={() => navigate("/home")}
+          className="mt-8 w-full rounded-xl bg-pink-500 px-4 py-3 font-semibold text-black hover:bg-pink-400"
+        >
+          ← Back Home
+        </button>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 p-6 lg:p-8">
+
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold">
+            {report.title}
+          </h1>
+
+          <p className="mt-2 text-slate-400">
+            Personalized interview preparation report
+          </p>
+        </div>
+
+        {/* Technical */}
+        {activeNav === "technical" && (
+          <>
+            <div className="mb-6 flex items-center justify-between">
+              <h2 className="text-2xl font-bold">
+                Technical Questions
+              </h2>
+
+              <span className="rounded-full bg-slate-800 px-4 py-2 text-sm">
+                {report.technicalQuestions.length} Questions
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              {report.technicalQuestions.map((q, i) => (
+                <QuestionCard
+                  key={i}
+                  item={q}
+                  index={i}
+                />
               ))}
             </div>
-            <button className="button primary-button" onClick={() => navigate("/home")}>
-                ..Back to Home
-            </button>
-          </nav>
+          </>
+        )}
 
-          <div className="interview-divider" />
+        {/* Behavioral */}
+        {activeNav === "behavioral" && (
+          <>
+            <div className="mb-6 flex items-center justify-between">
+              <h2 className="text-2xl font-bold">
+                Behavioral Questions
+              </h2>
 
-          {/* ── Center Content ── */}
-          <main className="interview-content">
-            {activeNav === "technical" && (
-              <section>
-                <div className="content-header">
-                  <h2>Technical Questions</h2>
-                  <span className="content-header__count">
-                    {report.technicalQuestions.length} questions
-                  </span>
-                </div>
-                <div className="q-list">
-                  {report.technicalQuestions.map((q, i) => (
-                    <QuestionCard key={i} item={q} index={i} />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {activeNav === "behavioral" && (
-              <section>
-                <div className="content-header">
-                  <h2>Behavioral Questions</h2>
-                  <span className="content-header__count">
-                    {report.behavioralQuestions.length} questions
-                  </span>
-                </div>
-                <div className="q-list">
-                  {report.behavioralQuestions.map((q, i) => (
-                    <QuestionCard key={i} item={q} index={i} />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {activeNav === "roadmap" && (
-              <section>
-                <div className="content-header">
-                  <h2>Preparation Road Map</h2>
-                  <span className="content-header__count">
-                    {report.preparationPlan.length}-day plan
-                  </span>
-                </div>
-                <div className="roadmap-list">
-                  {report.preparationPlan.map((day) => (
-                    <RoadMapDay key={day.day} day={day} />
-                  ))}
-                </div>
-              </section>
-            )}
-          </main>
-
-          <div className="interview-divider" />
-
-          {/* ── Right Sidebar ── */}
-          <aside className="interview-sidebar">
-            {/* Match Score */}
-            <div className="match-score">
-              <p className="match-score__label">Match Score</p>
-              <div className={`match-score__ring ${scoreColor}`}>
-                <span className="match-score__value">{report.matchScore}</span>
-                <span className="match-score__pct">%</span>
-              </div>
-              <p className="match-score__sub">Strong match for this role</p>
+              <span className="rounded-full bg-slate-800 px-4 py-2 text-sm">
+                {report.behavioralQuestions.length} Questions
+              </span>
             </div>
 
-            <div className="sidebar-divider" />
-
-            {/* Skill Gaps */}
-            <div className="skill-gaps">
-              <p className="skill-gaps__label">Skill Gaps</p>
-              <div className="skill-gaps__list">
-                {report.skillGaps.map((gap, i) => (
-                  <span
-                    key={i}
-                    className={`skill-tag skill-tag--${gap.severity}`}
-                  >
-                    {gap.skill}
-                  </span>
-                ))}
-              </div>
+            <div className="space-y-4">
+              {report.behavioralQuestions.map((q, i) => (
+                <QuestionCard
+                  key={i}
+                  item={q}
+                  index={i}
+                />
+              ))}
             </div>
-          </aside>
+          </>
+        )}
+
+        {/* Roadmap */}
+        {activeNav === "roadmap" && (
+          <>
+            <div className="mb-6 flex items-center justify-between">
+              <h2 className="text-2xl font-bold">
+                Preparation Roadmap
+              </h2>
+
+              <span className="rounded-full bg-slate-800 px-4 py-2 text-sm">
+                {report.preparationPlan.length} Days
+              </span>
+            </div>
+
+            <div className="space-y-6">
+              {report.preparationPlan.map((day) => (
+                <div
+                  key={day.day}
+                  className="rounded-2xl border border-slate-800 bg-slate-900 p-6"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-500 font-bold text-black">
+                      {day.day}
+                    </div>
+
+                    <div>
+                      <p className="text-sm text-slate-400">
+                        Day {day.day}
+                      </p>
+
+                      <h3 className="font-semibold">
+                        {day.focus}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <ul className="mt-5 space-y-2">
+                    {day.tasks.map((task, idx) => (
+                      <li
+                        key={idx}
+                        className="flex gap-3 text-slate-300"
+                      >
+                        <span className="mt-2 h-2 w-2 rounded-full bg-cyan-400" />
+                        {task}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </main>
+
+      {/* Right Sidebar */}
+      <aside className="w-full border-t border-slate-800 p-6 lg:w-80 lg:border-l lg:border-t-0">
+
+        {/* Score */}
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <p className="text-sm text-slate-400">
+            Match Score
+          </p>
+
+          <h2 className="mt-3 text-5xl font-bold text-cyan-400">
+            {report.matchScore}%
+          </h2>
+
+          <div className="mt-5 h-3 rounded-full bg-slate-800">
+            <div
+              className={`h-3 rounded-full ${
+                report.matchScore >= 80
+                  ? "bg-green-500"
+                  : report.matchScore >= 60
+                  ? "bg-yellow-500"
+                  : "bg-red-500"
+              }`}
+              style={{
+                width: `${report.matchScore}%`,
+              }}
+            />
+          </div>
+
+          <p className="mt-3 text-sm text-slate-400">
+            Match between your profile and role.
+          </p>
         </div>
-      </div>
-  );
+
+        {/* Skill Gaps */}
+        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <h3 className="font-semibold">
+            Skill Gaps
+          </h3>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {report.skillGaps.map((gap, i) => (
+              <span
+                key={i}
+                className={`rounded-full px-3 py-1 text-sm
+                  ${
+                    gap.severity === "high"
+                      ? "bg-red-500/10 text-red-400"
+                      : gap.severity === "medium"
+                      ? "bg-yellow-500/10 text-yellow-400"
+                      : "bg-green-500/10 text-green-400"
+                  }`}
+              >
+                {gap.skill}
+              </span>
+            ))}
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+);
 };
 
 export default Interview;

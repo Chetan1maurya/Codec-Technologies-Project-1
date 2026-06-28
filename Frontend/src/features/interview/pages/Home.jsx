@@ -20,6 +20,7 @@ const Home = () => {
   } = useInterview();
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [resumeName, setResumeName] = useState("");
   const [interviewModalOpen, setInterviewModalOpen] = useState(false);
   const { user } = useAuth();
@@ -65,13 +66,61 @@ const Home = () => {
   }
   return (
     <main className="min-h-screen w-full bg-[#0d1117] text-[#e6edf3] flex flex-col items-center px-6 pb-12">
+      <nav className="relative mt-5 flex h-10 w-full items-center justify-end">
+        <div
+          className="h-7 w-7 cursor-pointer flex justify-center items-center rounded-full bg-white text-black"
+          onClick={() => setIsProfileOpen((prev) => !prev)}
+        >
+          {user?.username[0]}
+        </div>
+
+        {isProfileOpen && (
+          <div className="absolute right-0 top-12 z-50 w-56 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/95 shadow-[0_0_30px_rgba(34,211,238,0.12)] backdrop-blur-xl">
+            {/* User */}
+            <div className="border-b border-white/10 px-5 py-4">
+              <h1 className="truncate text-lg font-semibold text-white">
+                {user?.username}
+              </h1>
+            </div>
+
+            {/* Menu */}
+            <div className="flex flex-col p-2">
+              <button
+                className="
+          flex w-full items-center gap-3 rounded-xl
+          px-4 py-3 text-left text-slate-200
+          transition-all duration-300
+          hover:bg-cyan-500/10 hover:text-cyan-400
+        "
+            onClick={() => setInterviewModalOpen(true)}  >
+                🎤
+                <span>Take an Interview</span>
+              </button>
+
+              <button
+                className="
+          flex w-full items-center gap-3 rounded-xl
+          px-4 py-3 text-left text-red-400
+          transition-all duration-300
+          hover:bg-red-500/10
+        "
+                onClick={handleLogout}
+              >
+                🚪
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </nav>
       {/* ── Hero ── */}
-      <section className="w-full max-w-250 text-center mt-10 mb-10">
+      <section className="w-full max-w-250 text-center mb-10">
         <span className="inline-block text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[#4fa8f5] bg-[rgba(79,168,245,0.1)] border border-[rgba(79,168,245,0.2)] rounded-full px-4 py-1 mb-4">
           AI-Powered Interview Prep
         </span>
         <h1 className="text-[clamp(2rem,5vw,3rem)] font-extrabold leading-tight tracking-[-0.03em]">
-          Land your <em className="not-italic text-[#4fa8f5]">dream job</em>
+          Analyze your resume{" "}
+          <em className="not-italic text-[#4fa8f5]">with AI</em>
           <br />
         </h1>
         <h1>{user?.username}</h1>
@@ -107,8 +156,8 @@ const Home = () => {
         </div>
 
         {/* Divider */}
-        <div className="hidden md:flex w-px bg-white/10 items-center justify-center shrink-0">
-          <span className="w-7 h-7 rounded-full border border-white/10 bg-[#161b24] text-[#6e7f97] flex items-center justify-center text-xs">
+        <div className="hidden md:flex w-px bg-white/10 items-center justify-center shrink-0 z-10 ">
+          <span className="z-22 w-7 h-7 rounded-full border border-white/10 bg-[#161b24] text-[#6e7f97] flex items-center justify-center text-xs">
             ✦
           </span>
         </div>
@@ -179,13 +228,6 @@ const Home = () => {
           </button>
         </div>
       </section>
-
-      <button
-        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-10 rounded"
-        onClick={handleLogout}
-      >
-        Logout
-      </button>
 
       {/* Recent Reports List */}
       {reports.length > 0 && (

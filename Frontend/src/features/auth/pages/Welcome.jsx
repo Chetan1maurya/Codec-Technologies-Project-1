@@ -3,77 +3,6 @@ import { useEffect, useRef } from "react";
 
 const Home = () => {
   const navigate = useNavigate();
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-
-    let animationId;
-    let particles = [];
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    for (let i = 0; i < 60; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.5 + 0.5,
-        dx: (Math.random() - 0.5) * 0.4,
-        dy: (Math.random() - 0.5) * 0.4,
-        opacity: Math.random() * 0.5 + 0.1,
-      });
-    }
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(99, 102, 241, ${p.opacity})`;
-        ctx.fill();
-
-        p.x += p.dx;
-        p.y += p.dy;
-
-        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-      });
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${0.15 * (1 - dist / 120)})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-
-      animationId = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
 
   const features = [
     {
@@ -87,31 +16,34 @@ const Home = () => {
       desc: "Know exactly what skills you're missing.",
     },
     {
-      icon: "💬",
-      title: "Practice Questions",
-      desc: "Get tailored interview questions.",
-    },
-    {
       icon: "📅",
       title: "Prep Plan",
       desc: "Day-by-day preparation roadmap.",
+    },
+    {
+      icon: "💬",
+      title: "Practice Questions",
+      desc: "Get tailored interview questions.",
     },
     {
       icon: "🎤",
       title: "Take Interview",
       desc: "Practice AI-generated interviews with real-world questions and receive instant feedback.",
     },
+    {
+      icon:  "👋",
+      title: "Improve Learning",
+      desc: "This helps students to learn about any topic in depth.",
+    },
   ];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-black text-white">
-      {/* Animated Background */}
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-      <div className="fixed top-0 left-0 h-125 w-125 rounded-full bg-blue-500 blur-[200px] opacity-30 pointer-events-none" />
+    <div className="relative min-h-screen overflow-hidden  bg-black text-white">
+      <div className="fixed -top-6 -left-10 h-125 w-125 rounded-full bg-blue-500 blur-[200px] opacity-30 pointer-events-none" />
       {/* Hero Section */}
       <main className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center px-6 text-center">
         <div className="mb-8 flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-2 text-sm text-indigo-300 backdrop-blur">
-          <span className="h-2 w-2 rounded-full bg-indigo-400"></span>
+          <span className="h-2 w-2 rounded-full bg-indigo-400 animate-pulse"></span>
           AI-Powered Interview Preparation
         </div>
 
@@ -148,11 +80,11 @@ const Home = () => {
 
       {/* Features */}
       <div className="mb-7 flex justify-center">
-  <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold uppercase tracking-wider text-cyan-400">
-    Features
-  </span>
-</div>
-      <section className="relative z-10 mx-auto grid max-w-7xl gap-8 px-6 pb-24 md:grid-cols-2 lg:grid-cols-5">
+        <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm font-semibold uppercase tracking-wider text-cyan-400">
+          Features
+        </span>
+      </div>
+      <section className="relative z-10 mx-auto grid grid-cols-1 max-w-7xl gap-8 px-6 pb-24 md:grid-cols-2 lg:grid-cols-3">
 
         {features.map((feature) => (
           <div

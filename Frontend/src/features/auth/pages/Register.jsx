@@ -119,7 +119,7 @@ const Register = () => {
 
           <button
             type="submit"
-            className="mt-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3 font-semibold text-white transition duration-200 hover:scale-[1.02]"
+            className="mt-2 rounded-xl bg-linear-to-br from-cyan-500 to-blue-600 py-3 font-semibold text-white transition duration-200 hover:scale-[1.02]"
           >
             Create Account
           </button>

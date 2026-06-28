@@ -169,9 +169,9 @@ const Interview = () => {
     <div className="mx-auto flex min-h-screen max-w-7xl flex-col lg:flex-row">
 
       {/* Sidebar */}
-      <aside className="w-full border-b border-slate-800 p-6 lg:w-64 lg:border-b-0 lg:border-r">
+      <aside className="w-full flex flex-col items-start border-b border-slate-800 p-6 lg:w-64 lg:border-b-0 lg:border-r">
         <h1 className="mb-8 text-2xl font-bold">
-          Prep<span className="text-cyan-400">AI</span>
+          Interview Report by <span className="text-cyan-400">AI</span>
         </h1>
 
         <div className="space-y-2">
@@ -381,3 +381,6 @@ const Interview = () => {
 };
 
 export default Interview;
+
+
+0209837586
